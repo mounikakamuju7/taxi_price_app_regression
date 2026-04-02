@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Taxi Price Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Taxi Trip Price Predictor</h2>
+
+<form action="/predict" method="post">
+    <input type="text" name="distance" placeholder="Trip Distance (km)" required><br>
+    <input type="text" name="passengers" placeholder="Passenger Count" required><br>
+    <input type="text" name="base_fare" placeholder="Base Fare" required><br>
+    <input type="text" name="per_km" placeholder="Per Km Rate" required><br>
+    <input type="text" name="per_min" placeholder="Per Minute Rate" required><br>
+    <input type="text" name="duration" placeholder="Trip Duration (min)" required><br>
+
+    <select name="traffic">
+        <option value="0">Low Traffic</option>
+        <option value="1">Medium Traffic</option>
+        <option value="2">High Traffic</option>
+    </select><br><br>
+
+    <button type="submit">Predict Price</button>
+</form>
+
+{% if prediction %}
+<h3>Estimated Price: ₹ {{ prediction }}</h3>
+{% endif %}
+
+</body>
+</html>
